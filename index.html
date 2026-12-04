@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101419">
+
+    <title>Dra. Karina Hernández Ayala | Medicina Interna</title>
+
+    <meta name="description" content="Tarjeta digital de la Dra. Karina Hernández Ayala. Medicina Interna, Consultorio 510, Hospital Médica Sur.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<main class="digital-card">
+
+    <!-- PERFIL PROFESIONAL -->
+
+    <header class="profile">
+
+        <div class="logo-container">
+            <img src="logo.png" alt="Logotipo Dra. Karina Hernández Ayala" class="profile-logo">
+        </div>
+
+        <div class="specialty">
+            <i class="fa-solid fa-stethoscope"></i>
+            Medicina Interna
+        </div>
+
+        <h1>Dra. Karina Hernández Ayala</h1>
+
+        <p class="subtitle">
+            Atención médica integral para adultos
+        </p>
+
+        <p class="location">
+            <i class="fa-solid fa-location-dot"></i>
+            Hospital Médica Sur · Torre I<br>
+            Piso 5 · Consultorio 510
+        </p>
+
+    </header>
+
+    <!-- GUARDAR Y COMPARTIR CONTACTO -->
+
+    <div class="main-actions">
+
+        <a href="contacto.vcf" download class="save-contact">
+            <i class="fa-solid fa-user-plus"></i>
+            Guardar Contacto
+        </a>
+
+        <button class="share-button" id="shareButton" aria-label="Compartir tarjeta">
+            <i class="fa-solid fa-share-nodes"></i>
+        </button>
+
+    </div>
+
+    <!-- CANALES DIRECTOS -->
+
+    <section class="contact-section">
+
+        <div class="section-heading">
+            <h2>Canales directos</h2>
+            <span>Contáctanos</span>
+        </div>
+
+        <div class="contact-grid">
+
+            <a href="https://wa.me/525514874132"
+               target="_blank" rel="noopener noreferrer"
+               class="contact-item">
+
+                <div class="icon-box whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+
+                <span>WhatsApp</span>
+            </a>
+
+            <button class="contact-item" id="callButton">
+
+                <div class="icon-box phone">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+
+                <span>Llamar</span>
+            </button>
+
+            <button class="contact-item" id="emailButton">
+
+                <div class="icon-box email">
+                    <i class="fa-regular fa-envelope"></i>
+                </div>
+
+                <span>Correo</span>
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- AGENDAR CONSULTA -->
+
+    <a href="https://wa.me/525514874132?text=Hola%2C%20me%20gustaría%20agendar%20una%20consulta%20con%20la%20Dra.%20Karina%20Hernández%20Ayala."
+       target="_blank" rel="noopener noreferrer"
+       class="appointment-card">
+
+        <div class="appointment-icon">
+            <i class="fa-regular fa-calendar-days"></i>
+        </div>
+
+        <div class="appointment-text">
+            <h3>Agendar consulta</h3>
+            <p>Solicita tu cita por WhatsApp</p>
+        </div>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+    </a>
+
+    <!-- UBICACIÓN -->
+
+    <a href="https://www.google.com/maps/search/?api=1&query=Hospital+Medica+Sur+Tlalpan"
+       target="_blank" rel="noopener noreferrer"
+       class="location-card">
+
+        <div class="location-icon">
+            <i class="fa-solid fa-location-dot"></i>
+        </div>
+
+        <div>
+            <h3>Ubicación del consultorio</h3>
+            <p>Cómo llegar a Médica Sur</p>
+        </div>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+    </a>
+
+    <!-- REDES SOCIALES -->
+
+    <section class="social-section">
+
+        <div class="section-heading">
+            <h2>Redes sociales</h2>
+            <span>Sígueme</span>
+        </div>
+
+        <div class="social-grid">
+
+            <a href="https://www.facebook.com/dra.kari.hdez.ayala"
+               target="_blank" rel="noopener noreferrer"
+               class="social-item">
+
+                <div class="icon-box facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </div>
+
+                <span>Facebook</span>
+
+            </a>
+
+            <a href="https://www.instagram.com/dra.kari.hdez.ayala/"
+               target="_blank" rel="noopener noreferrer"
+               class="social-item">
+
+                <div class="icon-box instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+
+                <span>Instagram</span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- ÁREAS DE ATENCIÓN -->
+
+    <section class="medical-areas">
+
+        <h2>
+            <span class="pink-dot"></span>
+            Áreas de atención
+        </h2>
+
+        <div class="tags">
+
+            <span>Control de peso</span>
+            <span>Diabetes</span>
+            <span>Hipertensión arterial</span>
+            <span>Enfermedades tiroideas</span>
+            <span>Insuficiencia cardíaca</span>
+            <span>Enfermedad renal aguda y crónica</span>
+            <span>Diagnóstico de enfermedades raras</span>
+            <span>Síndrome de ovario poliquístico</span>
+
+        </div>
+
+    </section>
+
+    <!-- COMPARTIR POR WHATSAPP -->
+
+    <button class="share-whatsapp" id="shareWhatsApp">
+
+        <i class="fa-brands fa-whatsapp"></i>
+        Compartir por WhatsApp
+
+    </button>
+
+    <!-- CÓDIGO QR -->
+
+    <button class="qr-button" id="qrButton">
+
+        <i class="fa-solid fa-qrcode"></i>
+        Ver pase QR
+        <i class="fa-solid fa-chevron-right"></i>
+
+    </button>
+
+    <!-- VENTANA QR -->
+
+    <dialog id="qrModal" class="qr-modal">
+
+        <button id="closeQR" class="close-button" aria-label="Cerrar">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <h2>Tarjeta digital</h2>
+
+        <p>Dra. Karina Hernández Ayala</p>
+
+        <img src="qr-tarjeta.png" alt="Código QR de la tarjeta digital">
+
+        <p>Escanea para abrir mi tarjeta digital</p>
+
+        <button id="copyLink">
+            <i class="fa-solid fa-link"></i>
+            Copiar enlace
+        </button>
+
+    </dialog>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+
+        <p>© 2026 Consultorio 510</p>
+        <p>Dra. Karina Hernández Ayala</p>
+
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
