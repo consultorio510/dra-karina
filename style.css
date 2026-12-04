@@ -2,40 +2,49 @@
 /* =========================================
    ECHOONE BY ECHOCREATIVA
    Dra. Karina Hernández Ayala
-   Diseño Malva Premium
+   Diseño Dark Premium
 ========================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 
 
-/* COLORES PRINCIPALES */
+/* PALETA DE COLORES */
 
 :root {
-    --background: #E5C2D0;
-    --pink-light: #F4DCE6;
-    --pink-medium: #E8B4CA;
+    --background: #09090B;
+    --surface: #151217;
+    --pink-light: #FCE1EC;
+    --pink: #F4B8D0;
+    --pink-medium: #D98EAE;
     --mauve: #A35C76;
     --burgundy: #783747;
     --burgundy-dark: #651D3D;
-    --text: #651D3D;
-    --text-secondary: #87566B;
     --white: #FFFFFF;
+    --text: #F8F5F7;
+    --text-secondary: #D4B7C5;
 
-    --shadow: 0 6px 18px rgba(105, 40, 67, 0.13);
+    --border: 1px solid rgba(217, 142, 174, 0.55);
 
-    --border: 1px solid rgba(255, 255, 255, 0.75);
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
 
-    --gradient: linear-gradient(
-        135deg,
-        #B56888 0%,
-        #A34E72 50%,
-        #783747 100%
+    --gradient-pink: linear-gradient(
+        145deg,
+        #FCE1EC,
+        #F4B8D0,
+        #E5A1BF
     );
 
-    --glass: linear-gradient(
+    --gradient-dark: linear-gradient(
         145deg,
-        rgba(255, 245, 250, 0.85),
-        rgba(239, 197, 216, 0.65)
+        #211820,
+        #100D11
+    );
+
+    --gradient-mauve: linear-gradient(
+        135deg,
+        #B56888,
+        #943F64,
+        #702342
     );
 }
 
@@ -49,14 +58,15 @@
 }
 
 html {
-    scroll-behavior: smooth;
     min-height: 100%;
+    scroll-behavior: smooth;
+    color-scheme: dark;
 }
 
 body {
     font-family: 'Manrope', sans-serif;
-    color: var(--text);
     background: var(--background);
+    color: var(--text);
     min-height: 100vh;
     padding: 24px 16px;
     -webkit-font-smoothing: antialiased;
@@ -69,10 +79,9 @@ a {
 
 button {
     font: inherit;
-    cursor: pointer;
     color: inherit;
+    cursor: pointer;
     border: none;
-    -webkit-tap-highlight-color: transparent;
 }
 
 button,
@@ -82,7 +91,7 @@ a {
 
 button:focus-visible,
 a:focus-visible {
-    outline: 3px solid var(--burgundy-dark);
+    outline: 3px solid var(--pink);
     outline-offset: 4px;
 }
 
@@ -91,27 +100,68 @@ a:focus-visible {
 
 .digital-card {
     position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
     width: 100%;
     max-width: 480px;
+
     margin: 0 auto;
-    padding: 30px 22px;
-    border-radius: 30px;
+    padding: 28px 22px;
 
-    background-color: var(--background);
+    background: var(--background);
+    border-radius: 28px;
 
-    background-image:
-        url('fondo.png'),
-        linear-gradient(
-            180deg,
-            #F4DCE6,
-            #E5C2D0
-        );
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+}
 
-    background-position: center top;
-    background-size: 100% auto, cover;
+
+/* IMAGEN DE FONDO CON ÓRGANOS */
+
+.digital-card::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 760px;
+
+    background-image: url('fondo.png');
     background-repeat: no-repeat;
+    background-position: center top;
+    background-size: 100% auto;
 
-    box-shadow: 0 15px 55px rgba(105, 40, 67, 0.15);
+    filter:
+        grayscale(1)
+        invert(1)
+        contrast(2.2)
+        brightness(0.65)
+        sepia(1)
+        saturate(2.5)
+        hue-rotate(285deg);
+
+    opacity: 0.75;
+
+    mix-blend-mode: screen;
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        black 0%,
+        black 30%,
+        transparent 85%
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        black 0%,
+        black 30%,
+        transparent 85%
+    );
+
+    pointer-events: none;
+    z-index: -1;
 }
 
 
@@ -119,26 +169,30 @@ a:focus-visible {
 
 .profile {
     text-align: center;
-    margin-bottom: 26px;
+    margin-bottom: 24px;
 }
+
+
+/* LOGOTIPO ORIGINAL */
 
 .logo-container {
     width: 145px;
     height: 145px;
-    margin: 0 auto 22px;
+
+    margin: 0 auto 20px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
     background: #FFFFFF;
-    border-radius: 50%;
 
-    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+    border: 3px solid var(--pink);
 
     box-shadow:
-        0 0 0 2px #C58BA5,
-        0 8px 25px rgba(120, 55, 71, 0.18);
+        0 0 0 2px rgba(217, 142, 174, 0.2),
+        0 0 25px rgba(217, 142, 174, 0.18);
 
     overflow: hidden;
 }
@@ -156,12 +210,14 @@ a:focus-visible {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
 
-    background: var(--gradient);
+    gap: 9px;
+    padding: 10px 20px;
+
+    background: var(--gradient-mauve);
     color: #FFFFFF;
 
-    padding: 10px 20px;
+    border: var(--border);
     border-radius: 50px;
 
     font-size: 12px;
@@ -169,10 +225,9 @@ a:focus-visible {
     letter-spacing: 0.8px;
     text-transform: uppercase;
 
-    box-shadow: var(--shadow);
-    border: var(--border);
-
     margin-bottom: 16px;
+
+    box-shadow: var(--shadow);
 }
 
 .specialty i {
@@ -180,44 +235,51 @@ a:focus-visible {
 }
 
 
-/* NOMBRE DE LA DOCTORA */
+/* NOMBRE Y DESCRIPCIÓN */
 
 h1 {
+    color: #FFFFFF;
+
     font-size: 29px;
     font-weight: 800;
     line-height: 1.2;
     letter-spacing: -0.8px;
-    color: var(--burgundy-dark);
+
     margin-bottom: 10px;
 }
 
 .subtitle {
+    color: var(--pink);
+
     font-size: 14px;
     font-weight: 600;
-    color: var(--text-secondary);
     line-height: 1.6;
+
     margin-bottom: 12px;
 }
 
 .location {
+    color: var(--text-secondary);
+
     font-size: 12px;
     font-weight: 600;
-    color: var(--burgundy);
     line-height: 1.8;
 }
 
 .location i {
+    color: var(--pink);
     margin-right: 4px;
 }
 
 
-/* GUARDAR CONTACTO Y COMPARTIR */
+/* GUARDAR CONTACTO */
 
 .main-actions {
     display: flex;
     align-items: stretch;
+
     gap: 10px;
-    margin-bottom: 28px;
+    margin-bottom: 26px;
 }
 
 .save-contact {
@@ -227,28 +289,29 @@ h1 {
     display: flex;
     align-items: center;
     justify-content: center;
+
     gap: 10px;
 
-    background: linear-gradient(
-        135deg,
-        #F9D9E7,
-        #EAB4CD
-    );
+    background: var(--gradient-pink);
+    color: var(--burgundy-dark);
 
-    border: var(--border);
+    border: 1px solid #FCE1EC;
     border-radius: 18px;
 
     font-size: 16px;
     font-weight: 800;
-    color: var(--burgundy-dark);
 
     box-shadow: var(--shadow);
+
     transition: transform 0.2s ease;
 }
 
 .save-contact i {
     font-size: 20px;
 }
+
+
+/* COMPARTIR TARJETA */
 
 .share-button {
     width: 58px;
@@ -258,14 +321,15 @@ h1 {
     align-items: center;
     justify-content: center;
 
-    background: var(--glass);
+    background: var(--gradient-pink);
     color: var(--burgundy-dark);
 
-    border: var(--border);
+    border: 1px solid #FCE1EC;
     border-radius: 18px;
 
-    box-shadow: var(--shadow);
     font-size: 21px;
+
+    box-shadow: var(--shadow);
 
     transition: transform 0.2s ease;
 }
@@ -275,22 +339,22 @@ h1 {
 
 .section-heading {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
+
+    margin-bottom: 15px;
 }
 
 .section-heading h2 {
-    color: var(--burgundy-dark);
+    color: var(--pink);
+
     font-size: 17px;
     font-weight: 800;
+    text-align: center;
 }
 
 .section-heading span {
-    font-size: 11px;
-    color: var(--text-secondary);
-    font-weight: 600;
+    display: none;
 }
 
 
@@ -303,33 +367,36 @@ h1 {
 .contact-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+
     gap: 10px;
 }
 
 .contact-item {
-    min-height: 108px;
-    padding: 15px 6px;
+    min-height: 105px;
 
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 9px;
 
-    background: var(--glass);
-    border: var(--border);
+    gap: 9px;
+    padding: 14px 6px;
+
+    background: var(--gradient-pink);
+
+    border: 1px solid #FCE1EC;
     border-radius: 20px;
 
     box-shadow: var(--shadow);
 
-    transition: transform 0.2s ease,
-                background 0.2s ease;
+    transition: transform 0.2s ease;
 }
 
 .contact-item span {
+    color: var(--burgundy-dark);
+
     font-size: 13px;
     font-weight: 800;
-    color: var(--burgundy-dark);
 }
 
 
@@ -344,9 +411,10 @@ h1 {
     height: 42px;
 
     font-size: 28px;
-    color: var(--burgundy-dark);
 
+    color: var(--burgundy-dark);
     background: transparent;
+
     border-radius: 12px;
 }
 
@@ -365,16 +433,16 @@ h1 {
 .appointment-card {
     display: flex;
     align-items: center;
-    gap: 14px;
 
-    background: var(--gradient);
+    gap: 14px;
+    padding: 17px 15px;
+    margin-bottom: 14px;
+
+    background: var(--gradient-dark);
     color: #FFFFFF;
 
     border: var(--border);
     border-radius: 19px;
-
-    padding: 17px 15px;
-    margin-bottom: 14px;
 
     box-shadow: var(--shadow);
 
@@ -390,7 +458,9 @@ h1 {
     align-items: center;
     justify-content: center;
 
-    background: rgba(255, 255, 255, 0.13);
+    background: rgba(244, 184, 208, 0.08);
+    color: var(--pink);
+
     border-radius: 13px;
     font-size: 23px;
 }
@@ -402,18 +472,20 @@ h1 {
 .appointment-text h3 {
     font-size: 16px;
     font-weight: 800;
+
     margin-bottom: 4px;
 }
 
 .appointment-text p {
+    color: var(--text-secondary);
+
     font-size: 11px;
     font-weight: 500;
-    color: #FFFFFF;
 }
 
 .appointment-card > i {
+    color: var(--pink);
     font-size: 13px;
-    color: #FFFFFF;
 }
 
 
@@ -422,16 +494,16 @@ h1 {
 .location-card {
     display: flex;
     align-items: center;
-    gap: 14px;
 
-    background: var(--gradient);
+    gap: 14px;
+    padding: 17px 15px;
+    margin-bottom: 26px;
+
+    background: var(--gradient-dark);
     color: #FFFFFF;
 
     border: var(--border);
     border-radius: 19px;
-
-    padding: 17px 15px;
-    margin-bottom: 28px;
 
     box-shadow: var(--shadow);
 
@@ -447,7 +519,9 @@ h1 {
     align-items: center;
     justify-content: center;
 
-    background: rgba(255, 255, 255, 0.13);
+    background: rgba(244, 184, 208, 0.08);
+    color: var(--pink);
+
     border-radius: 13px;
     font-size: 23px;
 }
@@ -459,16 +533,19 @@ h1 {
 .location-card h3 {
     font-size: 15px;
     font-weight: 800;
+
     margin-bottom: 5px;
 }
 
 .location-card p {
+    color: var(--text-secondary);
+
     font-size: 11px;
-    color: #FFFFFF;
     line-height: 1.6;
 }
 
 .location-card > i {
+    color: var(--pink);
     font-size: 13px;
 }
 
@@ -476,12 +553,13 @@ h1 {
 /* REDES SOCIALES */
 
 .social-section {
-    margin-bottom: 28px;
+    margin-bottom: 26px;
 }
 
 .social-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+
     gap: 12px;
 }
 
@@ -489,13 +567,14 @@ h1 {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
 
-    min-height: 70px;
+    gap: 8px;
+    min-height: 68px;
     padding: 12px 8px;
 
-    background: var(--glass);
-    border: var(--border);
+    background: var(--gradient-pink);
+
+    border: 1px solid #FCE1EC;
     border-radius: 18px;
 
     box-shadow: var(--shadow);
@@ -506,13 +585,15 @@ h1 {
 .social-item .icon-box {
     width: 30px;
     height: 35px;
+
     font-size: 25px;
 }
 
 .social-item span {
+    color: var(--burgundy-dark);
+
     font-size: 13px;
     font-weight: 800;
-    color: var(--burgundy-dark);
 }
 
 
@@ -522,21 +603,23 @@ h1 {
     padding: 20px 16px;
     margin-bottom: 24px;
 
-    background: rgba(255, 245, 250, 0.42);
-    border: var(--border);
+    background: var(--gradient-dark);
+
+    border: 1px solid rgba(217, 142, 174, 0.22);
     border-radius: 20px;
 }
 
 .medical-areas h2 {
     display: flex;
     align-items: center;
+
     gap: 9px;
+    margin-bottom: 15px;
+
+    color: var(--pink);
 
     font-size: 17px;
     font-weight: 800;
-    color: var(--burgundy-dark);
-
-    margin-bottom: 15px;
 }
 
 .pink-dot {
@@ -544,28 +627,29 @@ h1 {
     height: 9px;
     flex-shrink: 0;
 
-    background: var(--mauve);
+    background: var(--pink);
     border-radius: 50%;
 }
 
 .tags {
     display: flex;
     flex-wrap: wrap;
+
     gap: 8px;
 }
 
 .tags span {
     padding: 8px 11px;
 
+    color: var(--pink-light);
+    background: rgba(163, 92, 118, 0.12);
+
+    border: 1px solid rgba(217, 142, 174, 0.25);
+    border-radius: 30px;
+
     font-size: 11px;
     font-weight: 600;
     line-height: 1.4;
-
-    color: var(--burgundy-dark);
-    background: rgba(255, 255, 255, 0.55);
-
-    border: 1px solid rgba(163, 92, 118, 0.18);
-    border-radius: 30px;
 }
 
 
@@ -575,13 +659,16 @@ h1 {
     display: flex;
     align-items: center;
     justify-content: center;
+
     gap: 11px;
 
     width: 100%;
     min-height: 59px;
-    padding: 15px;
 
-    background: var(--gradient);
+    padding: 15px;
+    margin-bottom: 14px;
+
+    background: var(--gradient-mauve);
     color: #FFFFFF;
 
     border: var(--border);
@@ -591,7 +678,6 @@ h1 {
     font-weight: 800;
 
     box-shadow: var(--shadow);
-    margin-bottom: 14px;
 
     transition: transform 0.2s ease;
 }
@@ -604,16 +690,17 @@ h1 {
 /* BOTÓN QR */
 
 .qr-button {
-    width: 100%;
-    min-height: 55px;
-
     display: flex;
     align-items: center;
     justify-content: center;
+
     gap: 10px;
 
-    background: var(--glass);
-    color: var(--burgundy-dark);
+    width: 100%;
+    min-height: 55px;
+
+    background: var(--gradient-dark);
+    color: var(--pink);
 
     border: var(--border);
     border-radius: 18px;
@@ -640,44 +727,50 @@ h1 {
 .qr-modal {
     position: fixed;
     inset: 0;
+
     margin: auto;
 
     width: calc(100% - 40px);
     max-width: 350px;
     max-height: 90vh;
+
     overflow-y: auto;
 
     padding: 30px 24px;
 
-    background: #F8E5ED;
-    color: var(--burgundy-dark);
+    background: #1A1319;
+    color: var(--pink-light);
 
-    border: 1px solid #FFFFFF;
+    border: var(--border);
     border-radius: 26px;
 
     text-align: center;
 
-    box-shadow: 0 20px 70px rgba(70, 20, 45, 0.25);
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.5);
 }
 
 .qr-modal::backdrop {
-    background: rgba(65, 25, 45, 0.55);
+    background: rgba(0, 0, 0, 0.75);
     backdrop-filter: blur(5px);
 }
 
 .qr-modal h2 {
+    color: var(--pink);
+
     font-size: 22px;
     margin-bottom: 10px;
 }
 
 .qr-modal p {
+    color: var(--text-secondary);
+
     font-size: 13px;
-    color: var(--burgundy);
     line-height: 1.6;
 }
 
 .qr-modal img {
     display: block;
+
     width: 100%;
     max-width: 230px;
     height: auto;
@@ -691,14 +784,15 @@ h1 {
 
 .close-button {
     position: absolute;
+
     top: 12px;
     right: 12px;
 
     width: 32px;
     height: 32px;
 
-    background: #EAC5D6;
-    color: var(--burgundy-dark);
+    background: #39232F;
+    color: var(--pink);
 
     border-radius: 50%;
     font-size: 16px;
@@ -706,16 +800,17 @@ h1 {
 
 #copyLink {
     width: 100%;
+
     padding: 14px;
     margin-top: 18px;
 
-    background: var(--gradient);
-    color: #FFFFFF;
+    background: var(--gradient-pink);
+    color: var(--burgundy-dark);
 
     border-radius: 14px;
 
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 
@@ -723,8 +818,10 @@ h1 {
 
 .toast {
     position: fixed;
+
     bottom: 24px;
     left: 50%;
+
     transform: translateX(-50%);
 
     width: max-content;
@@ -732,13 +829,13 @@ h1 {
 
     padding: 13px 22px;
 
-    background: var(--burgundy-dark);
-    color: #FFFFFF;
+    background: var(--gradient-pink);
+    color: var(--burgundy-dark);
 
     border-radius: 14px;
 
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     text-align: center;
 
     box-shadow: var(--shadow);
@@ -749,11 +846,11 @@ h1 {
 /* PIE DE PÁGINA */
 
 footer {
-    margin-top: 30px;
+    margin-top: 28px;
     padding: 15px 0 5px;
 
     text-align: center;
-    color: var(--text-secondary);
+    color: #B7A1AD;
 }
 
 footer p {
@@ -766,13 +863,13 @@ footer p {
 /* FIRMA ECHOCREATIVA */
 
 footer > div {
-    color: #87566B !important;
+    color: #B7A1AD !important;
     border-top: none !important;
 }
 
 footer > div a {
-    color: var(--burgundy-dark) !important;
-    font-weight: 700 !important;
+    color: var(--pink) !important;
+    font-weight: 600 !important;
 }
 
 
@@ -819,7 +916,9 @@ footer > div a {
     .digital-card {
         max-width: 100%;
         min-height: 100vh;
-        padding: 30px 20px;
+
+        padding: 28px 20px;
+
         border-radius: 0;
         box-shadow: none;
     }
