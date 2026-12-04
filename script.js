@@ -1,33 +1,78 @@
 
 // ==========================================
 // TARJETA DIGITAL - DRA. KARINA
-// CONSULTORIO 510
-// Funciones interactivas
+// CONSULTORIO 510 - MÉDICA SUR
+// Versión 1.0
 // ==========================================
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // CONFIGURACIÓN GENERAL
+    // ======================================
+    // DATOS OFICIALES
+    // ======================================
 
     const config = {
+
         nombre: "Dra. Karina Hernández Ayala",
+
         especialidad: "Medicina Interna",
+
+        telefono: "+525514874132",
+
         whatsapp: "525514874132",
-        telefono: "",
-        correo: "",
+
+        correo: "consultorio510medicasur@gmail.com",
+
+        facebook: "https://www.facebook.com/dra.kari.hdez.ayala",
+
+        instagram: "https://www.instagram.com/dra.kari.hdez.ayala/",
+
+        ubicacion: "Hospital Médica Sur, Torre I, piso 5, Consultorio 510",
+
+        maps: "https://maps.app.goo.gl/o1kyc52EjybwmdSa8",
+
         url: "https://consultorio510.github.io/dra-karina/"
+
     };
+
+
+    // ======================================
+    // MENSAJE PARA COMPARTIR
+    // ======================================
 
     const mensajeCompartir =
         `Te comparto la tarjeta digital de la ${config.nombre}, ` +
-        `especialista en ${config.especialidad}, ` +
-        `Hospital Médica Sur, Consultorio 510.`;
+        `especialista en ${config.especialidad}.\n\n` +
+        `📍 ${config.ubicacion}\n` +
+        `📱 Citas e informes: 55 1487 4132`;
+
+
+    // ======================================
+    // ELEMENTOS DE LA TARJETA
+    // ======================================
+
+    const shareButton =
+        document.getElementById("shareButton");
+
+    const shareWhatsApp =
+        document.getElementById("shareWhatsApp");
+
+    const qrButton =
+        document.getElementById("qrButton");
+
+    const qrModal =
+        document.getElementById("qrModal");
+
+    const closeQR =
+        document.getElementById("closeQR");
+
+    const copyLink =
+        document.getElementById("copyLink");
+
 
     // ======================================
     // COMPARTIR TARJETA DIGITAL
     // ======================================
-
-    const shareButton = document.getElementById("shareButton");
 
     shareButton.addEventListener("click", async () => {
 
@@ -36,15 +81,21 @@ document.addEventListener("DOMContentLoaded", () => {
             try {
 
                 await navigator.share({
+
                     title: config.nombre,
+
                     text: mensajeCompartir,
+
                     url: config.url
+
                 });
 
             } catch (error) {
 
                 if (error.name !== "AbortError") {
+
                     await copiarEnlace();
+
                 }
 
             }
@@ -57,96 +108,50 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
+
     // ======================================
     // COMPARTIR POR WHATSAPP
     // ======================================
 
-    const shareWhatsApp =
-        document.getElementById("shareWhatsApp");
-
     shareWhatsApp.addEventListener("click", () => {
 
         const mensaje =
-            mensajeCompartir + "\n\n" + config.url;
+            mensajeCompartir +
+            "\n\n" +
+            "Consulta su tarjeta digital aquí:\n" +
+            config.url;
 
         const enlace =
             "https://wa.me/?text=" +
             encodeURIComponent(mensaje);
 
-        window.open(enlace, "_blank", "noopener,noreferrer");
+        window.open(
+            enlace,
+            "_blank",
+            "noopener,noreferrer"
+        );
 
     });
 
-    // ======================================
-    // LLAMAR AL CONSULTORIO
-    // ======================================
-
-    const callButton =
-        document.getElementById("callButton");
-
-    callButton.addEventListener("click", () => {
-
-        if (config.telefono) {
-
-            window.location.href =
-                "tel:" + config.telefono;
-
-        } else {
-
-            alert(
-                "Por el momento, contáctanos por WhatsApp."
-            );
-
-        }
-
-    });
 
     // ======================================
-    // CORREO ELECTRÓNICO
+    // ABRIR PASE QR
     // ======================================
-
-    const emailButton =
-        document.getElementById("emailButton");
-
-    emailButton.addEventListener("click", () => {
-
-        if (config.correo) {
-
-            window.location.href =
-                "mailto:" + config.correo +
-                "?subject=" +
-                encodeURIComponent(
-                    "Información de consulta médica"
-                );
-
-        } else {
-
-            alert(
-                "Por el momento, contáctanos por WhatsApp."
-            );
-
-        }
-
-    });
-
-    // ======================================
-    // ABRIR Y CERRAR PASE QR
-    // ======================================
-
-    const qrButton =
-        document.getElementById("qrButton");
-
-    const qrModal =
-        document.getElementById("qrModal");
-
-    const closeQR =
-        document.getElementById("closeQR");
 
     qrButton.addEventListener("click", () => {
 
-        qrModal.showModal();
+        if (!qrModal.open) {
+
+            qrModal.showModal();
+
+        }
 
     });
+
+
+    // ======================================
+    // CERRAR PASE QR
+    // ======================================
 
     closeQR.addEventListener("click", () => {
 
@@ -154,26 +159,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
+
     // Cerrar al pulsar fuera de la ventana
 
     qrModal.addEventListener("click", (event) => {
 
         if (event.target === qrModal) {
 
-            const rect = qrModal.getBoundingClientRect();
+            const rect =
+                qrModal.getBoundingClientRect();
 
-            if (
+            const fueraDeVentana =
+
                 event.clientX < rect.left ||
+
                 event.clientX > rect.right ||
+
                 event.clientY < rect.top ||
-                event.clientY > rect.bottom
-            ) {
+
+                event.clientY > rect.bottom;
+
+            if (fueraDeVentana) {
+
                 qrModal.close();
+
             }
 
         }
 
     });
+
 
     // ======================================
     // COPIAR ENLACE
@@ -183,7 +198,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         try {
 
-            await navigator.clipboard.writeText(config.url);
+            await navigator.clipboard.writeText(
+                config.url
+            );
 
             mostrarAviso("¡Enlace copiado!");
 
@@ -198,44 +215,72 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    document
-        .getElementById("copyLink")
-        .addEventListener("click", copiarEnlace);
+
+    copyLink.addEventListener(
+        "click",
+        copiarEnlace
+    );
+
 
     // ======================================
-    // NOTIFICACIÓN VISUAL
+    // NOTIFICACIONES VISUALES
     // ======================================
 
     function mostrarAviso(mensaje) {
 
-        const anterior =
+        const avisoAnterior =
             document.getElementById("toast");
 
-        if (anterior) {
-            anterior.remove();
+        if (avisoAnterior) {
+
+            avisoAnterior.remove();
+
         }
 
-        const aviso = document.createElement("div");
+        const aviso =
+            document.createElement("div");
 
         aviso.id = "toast";
+
         aviso.textContent = mensaje;
+
         aviso.setAttribute("role", "status");
 
         Object.assign(aviso.style, {
+
             position: "fixed",
+
             bottom: "30px",
+
             left: "50%",
+
             transform: "translateX(-50%)",
+
             background: "#f4c6d7",
+
             color: "#21151c",
+
             padding: "14px 24px",
+
             borderRadius: "16px",
+
             fontWeight: "600",
+
             fontSize: "14px",
-            boxShadow: "0 5px 25px rgba(244,198,215,0.3)",
+
+            boxShadow:
+                "0 5px 25px rgba(244,198,215,0.3)",
+
             zIndex: "9999",
+
             textAlign: "center",
-            maxWidth: "90%"
+
+            maxWidth: "90%",
+
+            width: "max-content",
+
+            pointerEvents: "none"
+
         });
 
         const contenedor = qrModal.open
