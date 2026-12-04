@@ -1,0 +1,15 @@
+
+BEGIN:VCARD
+VERSION:3.0
+N:Hernández Ayala;Karina;;Dra.;
+FN:Dra. Karina Hernández Ayala
+ORG:Consultorio 510 - Hospital Médica Sur
+TITLE:Especialista en Medicina Interna
+TEL;TYPE=WORK,VOICE:+525514874132
+EMAIL;TYPE=WORK:consultorio510medicasur@gmail.com
+ADR;TYPE=WORK:;;Hospital Médica Sur - Torre I - Piso 5 - Consultorio 510;Ciudad de México;;;
+URL:https://consultorio510.github.io/dra-karina/
+X-SOCIALPROFILE;TYPE=facebook:https://www.facebook.com/dra.kari.hdez.ayala
+X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/dra.kari.hdez.ayala/
+NOTE:Atención médica integral para adultos.\nCitas e informes por WhatsApp: https://wa.me/525514874132\nUbicación: https://maps.app.goo.gl/o1kyc52EjybwmdSa8
+END:VCARD
